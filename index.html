@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>강문혁 · 바바리안모터스</title>
+  <meta name="description" content="바바리안모터스 송도3팀 강문혁 대리 모바일 명함 · 현재 보유 재고 198대(BMW 160 · MINI 38, B2B 제외)" />
+  <meta property="og:title" content="강문혁 · 바바리안모터스" />
+  <meta property="og:description" content="송도3팀 대리 · 010-4582-4535 · 보유 재고 스펙/판매가격 및 공식 서비스센터 안내" />
+  <meta property="og:type" content="website" />
+
+  <style>
+    /*
+      RULE: Always exclude B2B stock (매입구분상세 등 B2B 포함 항목) & show only vehicle specs + selling price.
+      Visual direction (3 distinct concepts):
+      1. German automotive showroom floor — crisp gallery white (#FFFFFF), BMW Cobalt (#1C69D4), anodized charcoal (#111317), razor-thin hairline dividers.
+      2. Leather-bound spec folio — warm espresso (#2A211C), saddle tan (#B08968), heavy serif numbers.
+      3. Instrument cluster HUD — matte obsidian (#0B0E12), electric cyan (#00D1FF), tabular monospace gauges.
+
+      Chosen: #1 (Showroom floor) — matches a BMW official dealer mobile business card & live stock sheet,
+      switching naturally to anodized dark mode (#0E1116) when the phone is in dark appearance.
+    */
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f5;
+      --text: #111317;
+      --text-sub: #4b5563;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --border-strong: #d1d5db;
+      --bmw: #1c69d4;
+      --bmw-hover: #1556b0;
+      --bmw-soft: rgba(28, 105, 212, 0.08);
+      --dark-btn: #111317;
+      --dark-btn-text: #ffffff;
+      --kakao: #fee500;
+      --kakao-text: #191919;
+      --ok: #0f766e;
+      --ok-soft: rgba(15, 118, 110, 0.1);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 2px 10px rgba(17, 19, 23, 0.04);
+      --font-display: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-body: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-num: "Barlow Condensed", "Pretendard", sans-serif;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0c0f14;
+        --surface: #141922;
+        --surface-alt: #1b222e;
+        --text: #f3f4f6;
+        --text-sub: #cbd5e1;
+        --text-muted: #94a3b8;
+        --border: #252f3f;
+        --border-strong: #334155;
+        --bmw: #3b82f6;
+        --bmw-hover: #60a5fa;
+        --bmw-soft: rgba(59, 130, 246, 0.14);
+        --dark-btn: #f3f4f6;
+        --dark-btn-text: #111317;
+        --ok: #2dd4bf;
+        --ok-soft: rgba(45, 212, 191, 0.14);
+        --shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(88px + var(--safe-bottom));
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: none; }
+    button:active, a.btn:active, .chip:active, .acc-head:active { transform: scale(0.985); }
+
+    /* Top Sticky Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    @media (prefers-color-scheme: dark) {
+      .topbar { background: rgba(20, 25, 34, 0.92); }
+    }
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-mark {
+      font-family: var(--font-num);
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.14em;
+      color: var(--bmw);
+      white-space: nowrap;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-sub);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+    .pill-blue { background: var(--bmw); color: #fff; }
+    .pill-dark { background: var(--dark-btn); color: var(--dark-btn-text); }
+    .pill-outline { border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); }
+    @media (max-width: 520px) {
+      .hide-xs { display: none; }
+    }
+
+    /* Container */
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 18px 16px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Hero Card */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 760px) {
+      .hero-grid {
+        grid-template-columns: 280px 1fr;
+      }
+    }
+    .hero-visual {
+      position: relative;
+      background: linear-gradient(155deg, #0d1624 0%, #152b4a 55%, #1c69d4 100%);
+      color: #fff;
+      padding: 28px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 180px;
+    }
+    .hero-badge-svg {
+      width: 54px;
+      height: 54px;
+    }
+    .hero-tag {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.85);
+      margin-top: 20px;
+    }
+    .hero-monogram {
+      font-family: var(--font-num);
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1.05;
+      margin-top: 4px;
+    }
+    .hero-body {
+      padding: 22px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .hero-name-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hero-name {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .hero-role {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--bmw);
+    }
+    .hero-org {
+      font-size: 14px;
+      color: var(--text-sub);
+      margin-top: 4px;
+    }
+    .hero-intro {
+      font-size: 14.5px;
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .stat-box {
+      background: var(--surface-alt);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .stat-num {
+      font-family: var(--font-num);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.1;
+    }
+    .stat-label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .hero-btns {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--dark-btn);
+      color: var(--dark-btn-text);
+      border-color: var(--dark-btn);
+    }
+    .btn-blue {
+      background: var(--bmw);
+      color: #fff;
+      border-color: var(--bmw);
+    }
+    .btn-kakao {
+      background: var(--kakao);
+      color: var(--kakao-text);
+      border-color: var(--kakao);
+    }
+    .hero-contact-note {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      align-items: center;
+    }
+    .hero-contact-note a {
+      color: var(--text-sub);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* Location Banner */
+    .location-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    @media (min-width: 720px) {
+      .location-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+    .loc-title { font-size: 15.5px; font-weight: 700; }
+    .loc-desc { font-size: 13px; color: var(--text-sub); margin-top: 2px; }
+    .loc-links { display: flex; flex-wrap: wrap; gap: 6px; }
+    .loc-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--surface);
+      white-space: nowrap;
+    }
+
+    /* Accordion Sections */
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .acc-head {
+      width: 100%;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      background: var(--surface);
+      border-top: 3px solid transparent;
+      transition: background 0.15s ease;
+    }
+    .acc-head[aria-expanded="true"] {
+      border-top-color: var(--bmw);
+      border-bottom: 1px solid var(--border);
+    }
+    .acc-meta { min-width: 0; }
+    .acc-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--bmw);
+      margin-bottom: 2px;
+    }
+    .acc-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .acc-sub {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+    .acc-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0 14px;
+      min-height: 36px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: var(--bmw);
+      color: #fff;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .acc-head[aria-expanded="false"] .acc-toggle {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+    .acc-panel {
+      padding: 18px 20px 22px;
+    }
+    .acc-panel[hidden] { display: none; }
+
+    /* Filters */
+    .filter-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+      -webkit-overflow-scrolling: touch;
+      min-width: 0;
+    }
+    .filter-strip::-webkit-scrollbar { display: none; }
+    .chip {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 68px;
+      min-height: 44px;
+      padding: 6px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-sub);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .chip small { font-size: 11px; font-weight: 500; opacity: 0.85; }
+    .chip.active {
+      background: var(--dark-btn);
+      border-color: var(--dark-btn);
+      color: var(--dark-btn-text);
+    }
+    .chip-row-sm .chip {
+      flex-direction: row;
+      gap: 5px;
+      min-height: 38px;
+      min-width: auto;
+      border-radius: 999px;
+      padding: 0 14px;
+    }
+
+    .search-box {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+    .search-box:focus {
+      outline: none;
+      border-color: var(--bmw);
+      box-shadow: 0 0 0 3px var(--bmw-soft);
+    }
+
+    /* Stock Rows */
+    .stock-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    @media (min-width: 720px) {
+      .stock-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+    }
+    .stock-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .stock-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .plate {
+      font-family: var(--font-num);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+    .badge-status {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+    .stock-model {
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .stock-spec {
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+    .stock-price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .price-type {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .price-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--bmw);
+      letter-spacing: -0.02em;
+    }
+    .stock-foot-note {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .prompt-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: var(--bmw-soft);
+      color: var(--bmw);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    /* Lineup Grid */
+    .lineup-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 720px) {
+      .lineup-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    .lineup-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .lu-cat { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+    .lu-name { font-size: 15px; font-weight: 700; }
+    .lu-code { font-size: 11.5px; color: var(--text-sub); }
+    .lu-price { font-size: 14px; font-weight: 700; color: var(--bmw); margin-top: 4px; }
+
+    /* Warranty Grid */
+    .w-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    @media (min-width: 720px) {
+      .w-cards { grid-template-columns: repeat(2, 1fr); }
+    }
+    .w-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 15px 16px;
+      background: var(--surface-alt);
+    }
+    .w-card-title { font-size: 15px; font-weight: 800; margin-bottom: 2px; }
+    .w-card-hl { font-size: 14px; font-weight: 700; color: var(--bmw); margin-bottom: 8px; }
+    .w-card ul { padding-left: 16px; font-size: 13px; color: var(--text-sub); display: flex; flex-direction: column; gap: 4px; }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 300px;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      white-space: nowrap;
+    }
+    th:first-child, td:first-child { text-align: left; font-weight: 700; }
+    thead th {
+      background: var(--surface-alt);
+      font-size: 12.5px;
+      color: var(--text-sub);
+      font-weight: 700;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    .save-val { color: var(--ok); font-weight: 700; }
+
+    /* Service Centers */
+    .sc-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 720px) {
+      .sc-list { grid-template-columns: repeat(2, 1fr); }
+    }
+    .sc-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .sc-name { font-size: 14.5px; font-weight: 700; }
+    .sc-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--bmw-soft);
+      color: var(--bmw);
+      white-space: nowrap;
+    }
+    .sc-addr, .sc-hours { font-size: 12.5px; color: var(--text-sub); }
+    .sc-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .sc-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--surface);
+    }
+
+    /* Promises */
+    .care-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 720px) {
+      .care-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .care-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+    }
+    .care-num {
+      font-family: var(--font-num);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--bmw);
+      margin-bottom: 6px;
+    }
+    .care-title { font-size: 15.5px; font-weight: 700; margin-bottom: 6px; }
+    .care-desc { font-size: 13.5px; color: var(--text-sub); line-height: 1.55; }
+
+    /* Footer */
+    .footer {
+      padding: 18px 6px 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+    .footer strong { color: var(--text); }
+
+    /* Bottom Sticky CTA */
+    .cta-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px calc(10px + var(--safe-bottom));
+    }
+    @media (prefers-color-scheme: dark) {
+      .cta-bar { background: rgba(20, 25, 34, 0.94); }
+    }
+    .cta-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 28px 12px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .stock-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .ctrl-select {
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .stock-count-line {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .spec-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 6px;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+    .spec-colors {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .badge-acc {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(220, 38, 38, 0.1);
+      color: #dc2626;
+    }
+    .badge-loc {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--text-sub);
+    }
+    .more-btn {
+      width: 100%;
+      margin-top: 14px;
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(82px + var(--safe-bottom));
+      transform: translateX(-50%) translateY(10px);
+      background: var(--dark-btn);
+      color: var(--dark-btn-text);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">BMW</span>
+        <span class="brand-sub">바바리안모터스 · 송도3팀</span>
+      </a>
+      <div class="topbar-actions">
+        <a href="tel:01045824535" class="pill-link pill-outline hide-xs">010-4582-4535</a>
+        <a href="sms:01045824535" class="pill-link pill-dark">문자 문의</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <!-- Hero / Mobile Business Card -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-visual">
+          <svg class="hero-badge-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle cx="32" cy="32" r="29" stroke="rgba(255,255,255,0.9)" stroke-width="2.5"/>
+            <circle cx="32" cy="32" r="20" stroke="rgba(255,255,255,0.55)" stroke-width="1.5"/>
+            <path d="M32 12A20 20 0 0 1 52 32H32V12Z" fill="rgba(255,255,255,0.92)"/>
+            <path d="M32 52A20 20 0 0 1 12 32H32V52Z" fill="rgba(255,255,255,0.92)"/>
+          </svg>
+          <div>
+            <div class="hero-tag">BAVARIAN MOTORS · SONGDO</div>
+            <div class="hero-monogram">KANG<br/>MUN HYEOK</div>
+          </div>
+        </div>
+        <div class="hero-body">
+          <div>
+            <div class="hero-name-row">
+              <h1 class="hero-name">강문혁</h1>
+              <span class="hero-role">대리 · 송도3팀</span>
+            </div>
+            <p class="hero-org">바바리안모터스 BMW 공식 딜러</p>
+          </div>
+          <p class="hero-intro">
+            차량 선택부터 리스·할부 조건 비교, 출고 이후 정비 안내까지 한 번에 챙겨드립니다.
+            현재 보유 중인 재고의 스펙과 판매가격을 편하게 확인해 보세요.
+          </p>
+          <div class="hero-stats">
+            <div class="stat-box">
+              <div class="stat-num" id="statStock">198</div>
+              <div class="stat-label">보유 재고</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">160</div>
+              <div class="stat-label">BMW</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">38</div>
+              <div class="stat-label">MINI</div>
+            </div>
+          </div>
+          <div class="hero-btns">
+            <a href="tel:01045824535" class="btn btn-primary">전화 상담</a>
+            <a href="#service-centers" class="btn">센터 위치</a>
+            <button type="button" class="btn" id="btnSaveVcard">연락처 저장</button>
+            <button type="button" class="btn" id="btnCopyPhone">번호 복사</button>
+          </div>
+          <div class="hero-contact-note">
+            <span>휴대폰 <a href="tel:01045824535">010-4582-4535</a></span>
+            <span>·</span>
+            <span>바바리안모터스 송도3팀</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Location Banner -->
+    <section class="location-card">
+      <div>
+        <div class="loc-title">바바리안모터스 송도 서비스센터 · 전시장</div>
+        <div class="loc-desc">인천광역시 연수구 첨단대로 124번길 74 · 평일 08:30–17:30 / 토 09:00–16:00</div>
+      </div>
+      <div class="loc-links">
+        <a class="loc-btn" href="https://map.naver.com/p/search/%EC%86%A1%EB%8F%84%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%97%B0%EC%88%98%EA%B5%AC%20%EC%B2%A8%EB%8B%A8%EB%8C%80%EB%A1%9C%20124%EB%B2%88%EA%B8%B8%2074" target="_blank" rel="noopener">네이버지도</a>
+        <a class="loc-btn" href="https://map.kakao.com/?q=%EC%86%A1%EB%8F%84%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%97%B0%EC%88%98%EA%B5%AC%20%EC%B2%A8%EB%8B%A8%EB%8C%80%EB%A1%9C%20124%EB%B2%88%EA%B8%B8%2074" target="_blank" rel="noopener">카카오맵</a>
+        <a class="loc-btn" href="tel:0327107401">대표전화</a>
+      </div>
+    </section>
+
+    <!-- 1. Stock -->
+    <section id="stock" class="section-card">
+      <button type="button" class="acc-head" aria-expanded="true" data-acc="panel-stock">
+        <div class="acc-meta">
+          <div class="acc-kicker">Stock · 2026.12.30</div>
+          <h2 class="acc-title">전체 보유 재고</h2>
+          <div class="acc-sub">198대 (BMW 160 · MINI 38) · B2B 제외 · 스펙 및 판매가격 기준</div>
+        </div>
+        <span class="acc-toggle">접기</span>
+      </button>
+      <div id="panel-stock" class="acc-panel">
+        <div class="filter-strip" id="stockTabs">
+          <button type="button" class="chip active" data-brand="all">전체<small>198대</small></button>
+          <button type="button" class="chip" data-brand="BMW">BMW<small>160대</small></button>
+          <button type="button" class="chip" data-brand="MINI">MINI<small>38대</small></button>
+        </div>
+        <div class="stock-controls">
+          <select id="stockBranch" class="ctrl-select" aria-label="지점 선택">
+            <option value="all">전체 지점</option>
+            <option value="송도">송도 (56)</option>
+            <option value="일산">일산 (65)</option>
+            <option value="김포">김포 (54)</option>
+            <option value="인천">인천 (23)</option>
+          </select>
+          <select id="stockSort" class="ctrl-select" aria-label="정렬 기준">
+            <option value="priceAsc">가격 낮은순</option>
+            <option value="priceDesc">가격 높은순</option>
+            <option value="kmAsc">주행 적은순</option>
+            <option value="yearDesc">연식 최신순</option>
+          </select>
+        </div>
+        <input type="search" id="stockSearch" class="search-box" placeholder="차종, 트림, 연식, 색상, 지점 검색 (예: X5, 530i, 화이트, 송도)" />
+        <div class="stock-count-line" id="stockCountLine">총 198대</div>
+        <div id="stockList" class="stock-list"></div>
+        <button type="button" id="stockMoreBtn" class="more-btn" hidden>더 보기</button>
+        <div class="stock-foot-note">
+          <span>2026-12-30 재고표 기준 · 실시간 배정/계약 여부 별도 문의</span>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Service Centers -->
+    <section id="service-centers" class="section-card">
+      <button type="button" class="acc-head" aria-expanded="false" data-acc="panel-centers">
+        <div class="acc-meta">
+          <div class="acc-kicker">Service Centers</div>
+          <h2 class="acc-title">BMW 공식 서비스센터</h2>
+          <div class="acc-sub">바바리안모터스 우선 표시 · 지역별 검색</div>
+        </div>
+        <span class="acc-toggle">펼쳐보기</span>
+      </button>
+      <div id="panel-centers" class="acc-panel" hidden>
+        <div class="filter-strip chip-row-sm" id="scTabs">
+          <button type="button" class="chip active" data-region="bavarian">바바리안</button>
+          <button type="button" class="chip" data-region="all">전체</button>
+          <button type="button" class="chip" data-region="인천·경기">인천·경기</button>
+          <button type="button" class="chip" data-region="서울">서울</button>
+          <button type="button" class="chip" data-region="충청·강원">충청·강원</button>
+          <button type="button" class="chip" data-region="영남">영남</button>
+          <button type="button" class="chip" data-region="호남·제주">호남·제주</button>
+        </div>
+        <input type="search" id="scSearch" class="search-box" placeholder="센터명 또는 지역 검색 (예: 송도, 동탄, 분당)" />
+        <div id="scList" class="sc-list"></div>
+      </div>
+    </section>
+
+    <!-- Owner Care -->
+    <section class="care-grid">
+      <div class="care-card">
+        <div class="care-num">01</div>
+        <div class="care-title">타시던 차량 매각 상담</div>
+        <div class="care-desc">기존 차량 시세 비교와 매각 절차까지 계약 전에 함께 정리해 드립니다.</div>
+      </div>
+      <div class="care-card">
+        <div class="care-num">02</div>
+        <div class="care-title">맞춤 금융·리스 설계</div>
+        <div class="care-desc">현금·할부·운용리스·금융리스 조건을 나란히 비교해 유리한 구성을 안내합니다.</div>
+      </div>
+      <div class="care-card">
+        <div class="care-num">03</div>
+        <div class="care-title">출고 후 정비 안내</div>
+        <div class="care-desc">가까운 공식 서비스센터 안내와 정비 예약을 도와드립니다.</div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <strong>강문혁 · 바바리안모터스 송도3팀 대리</strong><br />
+      휴대폰 <a href="tel:01045824535">010-4582-4535</a><br />
+      보유 재고는 2026-12-30 재고표 기준(차량 스펙·판매가격만 표기)이며, 계약·배정 여부에 따라 변동될 수 있습니다.
+    </footer>
+  </main>
+
+  <!-- Sticky Bottom Bar -->
+  <div class="cta-bar">
+    <div class="cta-inner">
+      <a href="tel:01045824535" class="cta-btn btn-primary">전화 상담</a>
+      <a href="sms:01045824535" class="cta-btn btn-blue">문자 문의</a>
+      <a href="#service-centers" class="cta-btn btn" style="min-height:46px;">센터 위치</a>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">복사했어요</div>
+
+  <script>
+    const STOCK = [{"b":"BMW","s":"1","m":"120i M Spt","y":"2022","d":"2022.01","km":28156,"ext":"Alpine White","in":"Leather 'Dakota' with perforations Black","drv":"전륜","acc":"무사고","loc":"송도","p":2300},{"b":"BMW","s":"1","m":"120i M Spt_P1","y":"2024","d":"2024.08","km":14395,"ext":"Skyscraper Grey Metallic","in":"Cloth 'Trigon'/Sensatec | Black","drv":"전륜","acc":"무사고","loc":"송도","p":2700},{"b":"BMW","s":"1","m":"120i M Spt_P1","y":"2024","d":"2024.04","km":14670,"ext":"Skyscraper Grey Metallic","in":"Cloth 'Trigon'/Sensatec | Black","drv":"전륜","acc":"무사고","loc":"송도","p":2700},{"b":"BMW","s":"1","m":"M135i xDrive","y":"2022","d":"2022.01","km":31216,"ext":"Sapphire Black","in":"Leather 'Dakota' with perforations Magma Red/Grey highlight","drv":"4WD","acc":"무사고","loc":"일산","p":2800},{"b":"BMW","s":"1","m":"120 M Spt","y":"2026","d":"2026.03","km":4065,"ext":"Alpine White","in":"Veganza perforated | Black","drv":"전륜","acc":"무사고","loc":"김포","p":3600},{"b":"BMW","s":"2","m":"220i Active Tourer Advantage","y":"2024","d":"2023.11","km":50575,"ext":"Alpine White","in":"VEGANZA PERFORIERT MOKKA","drv":"전륜","acc":"무사고","loc":"일산","p":2084},{"b":"BMW","s":"2","m":"M235 xDrive Gran Coupe Pro","y":"2026","d":"2026.05","km":5025,"ext":"Thundernight metallic","in":"Veganza perforated | Coral Red/Black","drv":"4WD","acc":"무사고","loc":"송도","p":3900},{"b":"BMW","s":"3","m":"320d M Spt_P1-1","y":"2022","d":"2022.03","km":81291,"ext":"Alpine White","in":"Sensatec perforated | Canberra Beige with extended","drv":"후륜","acc":"무사고","loc":"송도","p":2030},{"b":"BMW","s":"3","m":"320i M Spt","y":"2022","d":"2021.11","km":53686,"ext":"Alpine White","in":"Sensatec perforated | Canberra Beige with extended","drv":"후륜","acc":"무사고","loc":"일산","p":2260},{"b":"BMW","s":"3","m":"320i M Spt_P2","y":"2022","d":"2022.06","km":26127,"ext":"Alpine White","in":"Sensatec perforated | Canberra Beige with extended","drv":"후륜","acc":"무사고","loc":"김포","p":2950},{"b":"BMW","s":"3","m":"320d Touring M Spt_P2-1","y":"2022","d":"2022.07","km":59508,"ext":"Alpine White","in":"Leather 'Vernasca' Mocha decor stitching","drv":"후륜","acc":"무사고","loc":"김포","p":3250},{"b":"BMW","s":"3","m":"320i LCI 2","y":"2026","d":"2025.12","km":8044,"ext":"Arctic Race Blue metallic","in":"Sensatec perforated | Cognac with extended contents (BK)","drv":"후륜","acc":"무사고","loc":"김포","p":3320},{"b":"BMW","s":"3","m":"320i M Spt LCI","y":"2023","d":"2022.11","km":27950,"ext":"Sapphire Black","in":"Sensatec perforated | Canberra Beige (SW)","drv":"후륜","acc":"무사고","loc":"송도","p":3400},{"b":"BMW","s":"3","m":"320d LCI 2","y":"2026","d":"2026.03","km":10828,"ext":"Arctic Race Blue metallic","in":"Sensatec perforated | Black (BK)","drv":"후륜","acc":"무사고","loc":"일산","p":3700},{"b":"BMW","s":"3","m":"320i LCI 2","y":"2026","d":"2026.03","km":10203,"ext":"Alpine White","in":"Sensatec perforated | Black (BK)","drv":"후륜","acc":"무사고","loc":"김포","p":3700},{"b":"BMW","s":"3","m":"320i M Spt LCI 2","y":"2026","d":"2026.01","km":7231,"ext":"Alpine White","in":"Sensatec perforated | Black (BK)","drv":"후륜","acc":"무사고","loc":"일산","p":4100},{"b":"BMW","s":"3","m":"320i M Spt LCI 2_P1","y":"2026","d":"2026.07","km":11710,"ext":"Alpine White","in":"Sensatec perforated | Black (BK)","drv":"후륜","acc":"무사고","loc":"송도","p":4100},{"b":"BMW","s":"3","m":"320i M Spt LCI 2_P2","y":"2026","d":"2026.07","km":11476,"ext":"Alpine White","in":"Sensatec perforated | Black (BK)","drv":"후륜","acc":"무사고","loc":"일산","p":4100},{"b":"BMW","s":"3","m":"320i M Spt LCI 2","y":"2026","d":"2026.05","km":4395,"ext":"Alpine White","in":"Sensatec perforated | Black (BK)","drv":"후륜","acc":"무사고","loc":"일산","p":4100},{"b":"BMW","s":"3","m":"320i M Spt LCI 2","y":"2026","d":"2026.03","km":9154,"ext":"Sapphire Black","in":"Sensatec perforated | Cognac with extended contents (BK)","drv":"후륜","acc":"무사고","loc":"일산","p":4100},{"b":"BMW","s":"3","m":"320i M Spt LCI 2","y":"2026","d":"2026.03","km":8160,"ext":"Sapphire Black","in":"Sensatec perforated | Cognac with extended contents (BK)","drv":"후륜","acc":"무사고","loc":"송도","p":4100},{"b":"BMW","s":"3","m":"320i M Spt LCI 2","y":"2026","d":"2026.04","km":12458,"ext":"Sapphire Black","in":"Sensatec perforated | Cognac with extended contents (BK)","drv":"후륜","acc":"무사고","loc":"김포","p":4100},{"b":"BMW","s":"3","m":"320d Touring M Spt LCI 2","y":"2026","d":"2026.04","km":10292,"ext":"Skyscraper Grey Metallic","in":"Sensatec perforated | Black (BK)","drv":"후륜","acc":"무사고","loc":"일산","p":4550},{"b":"BMW","s":"4","m":"420i Coupe M Spt_P1","y":"2024","d":"2023.12","km":41021,"ext":"M Brooklyn Grey metallic","in":"Leather 'Vernasca' Mocha decor stitching","drv":"후륜","acc":"무사고","loc":"인천","p":3370},{"b":"BMW","s":"4","m":"420i Coupe M Spt_P0-1","y":"2024","d":"2023.10","km":36420,"ext":"Arctic Race Blue metallic","in":"Leather 'Vernasca' Mocha decor stitching","drv":"후륜","acc":"무사고","loc":"일산","p":3850},{"b":"BMW","s":"4","m":"420i Convertible M Spt_P0-1","y":"2023","d":"2022.11","km":19170,"ext":"M Brooklyn Grey metallic","in":"Leather 'Vernasca' Mocha decor stitching","drv":"후륜","acc":"무사고","loc":"김포","p":3990},{"b":"BMW","s":"4","m":"420i Gran Coupe M Spt_P3","y":"2024","d":"2024.08","km":27846,"ext":"M Brooklyn Grey metallic","in":"Leather 'Vernasca' Mocha decor stitching","drv":"후륜","acc":"무사고","loc":"송도","p":4100},{"b":"BMW","s":"4","m":"420i Convertible M Spt Pro LCI","y":"2025","d":"2024.08","km":33802,"ext":"Portimao Blue","in":"Leather 'Vernasca' Mocha decor stitching","drv":"후륜","acc":"무사고","loc":"송도","p":4800},{"b":"BMW","s":"4","m":"420i Gran Coupe M Spt Pro LCI","y":"2026","d":"2026.04","km":6141,"ext":"Alpine White","in":"Leather 'Vernasca' Mocha decor stitching","drv":"후륜","acc":"무사고","loc":"일산","p":4900},{"b":"BMW","s":"4","m":"420i Convertible M Spt Pro LCI_P3","y":"2025","d":"2025.08","km":24260,"ext":"Alpine White","in":"Leather 'Vernasca' Mocha decor stitching","drv":"후륜","acc":"무사고","loc":"인천","p":5400},{"b":"BMW","s":"4","m":"420i Convertible M Spt Pro LCI_P3","y":"2025","d":"2025.07","km":8487,"ext":"M Brooklyn Grey metallic","in":"Leather 'Vernasca' Mocha decor stitching","drv":"후륜","acc":"무사고","loc":"일산","p":5450},{"b":"BMW","s":"4","m":"420i Convertible M Spt LCI","y":"2026","d":"2026.05","km":4167,"ext":"Portimao Blue","in":"Leather 'Vernasca' Mocha decor stitching","drv":"후륜","acc":"무사고","loc":"일산","p":5600},{"b":"BMW","s":"4","m":"420i Convertible M Spt LCI_P1","y":"2026","d":"2026.03","km":4267,"ext":"Portimao Blue","in":"Leather 'Vernasca' Mocha decor stitching","drv":"후륜","acc":"무사고","loc":"김포","p":5600},{"b":"BMW","s":"5","m":"530e M Spt LCI","y":"2022","d":"2022.02","km":147569,"ext":"Carbon Black","in":"Exclusive leather 'Nappa' | Mokka exclusive stitching / piping in contrast","drv":"후륜","acc":"무사고","loc":"김포","p":2120},{"b":"BMW","s":"5","m":"530e Lux LCI_P0-1","y":"2023","d":"2022.12","km":58224,"ext":"Alpine White","in":"Exclusive leather 'Nappa' Black exclusive stitching/leather piping contrast (BK)","drv":"후륜","acc":"무사고","loc":"일산","p":2870},{"b":"BMW","s":"5","m":"530i Lux LCI_P0-1","y":"2022","d":"2022.01","km":79264,"ext":"Sapphire Black","in":"Exclusive leather 'Nappa' Black exclusive stitching/leather piping contrast (BK)","drv":"후륜","acc":"무사고","loc":"김포","p":3100},{"b":"BMW","s":"5","m":"530i xDrive M Spt LCI","y":"2023","d":"2022.09","km":13530,"ext":"Alpine White","in":"Exclusive leather 'Nappa' Black exclusive stitching/leather piping contrast (BK)","drv":"4WD","acc":"무사고","loc":"일산","p":3767},{"b":"BMW","s":"5","m":"520i","y":"2026","d":"2026.04","km":11154,"ext":"Cape York Green metallic","in":"VEGANZA PERF./GESTEPPT SCHWARZ","drv":"후륜","acc":"무사고","loc":"인천","p":4500},{"b":"BMW","s":"5","m":"520i","y":"2026","d":"2026.04","km":9722,"ext":"Cape York Green metallic","in":"Veganza perforated and quilted | Espresso Brown","drv":"후륜","acc":"무사고","loc":"송도","p":4500},{"b":"BMW","s":"5","m":"520i_P1","y":"2026","d":"2026.06","km":4009,"ext":"Sophisto Grey Brilliant effect","in":"Veganza perforated and quilted | Smoke White","drv":"후륜","acc":"무사고","loc":"인천","p":4750},{"b":"BMW","s":"5","m":"520i","y":"2026","d":"2026.04","km":7818,"ext":"Sapphire Black","in":"Veganza perforated and quilted | Smoke White","drv":"후륜","acc":"무사고","loc":"김포","p":4750},{"b":"BMW","s":"5","m":"530i xDrive M Spt_P1","y":"2025","d":"2025.03","km":64076,"ext":"Carbon Black","in":"BMW Individual leather 'Merino' | Copper Brown/Atlas Grey","drv":"4WD","acc":"무사고","loc":"일산","p":5200},{"b":"BMW","s":"5","m":"i5 eDrive 40 M Spt_P1","y":"2024","d":"2024.05","km":71056,"ext":"Alpine White","in":"BMW Individual leather 'Merino' | Copper Brown/Atlas Grey","drv":"후륜","acc":"무사고","loc":"송도","p":5200},{"b":"BMW","s":"5","m":"520i M Spt_P1","y":"2026","d":"2026.03","km":9200,"ext":"Alpine White","in":"Veganza perforated and quilted | Smoke White","drv":"후륜","acc":"무사고","loc":"일산","p":5200},{"b":"BMW","s":"5","m":"520i M Spt_P1","y":"2026","d":"2026.05","km":7744,"ext":"Alpine White","in":"Veganza perforated and quilted | Smoke White","drv":"후륜","acc":"무사고","loc":"일산","p":5200},{"b":"BMW","s":"5","m":"520i M Spt_P1","y":"2026","d":"2026.04","km":7763,"ext":"Carbon Black","in":"Veganza perforated and quilted | Espresso Brown","drv":"후륜","acc":"무사고","loc":"김포","p":5250},{"b":"BMW","s":"5","m":"530i xDrive M Spt","y":"2025","d":"2024.12","km":28750,"ext":"Sophisto Grey Brilliant effect","in":"BMW Individual leather 'Merino' Black/ Atlas Grey","drv":"4WD","acc":"무사고","loc":"김포","p":5300},{"b":"BMW","s":"5","m":"523d M Spt","y":"2026","d":"2026.04","km":10276,"ext":"Alpine White","in":"VEGANZA PERF./GESTEPPT SCHWARZ","drv":"후륜","acc":"무사고","loc":"일산","p":5450},{"b":"BMW","s":"5","m":"530i xDrive M Spt_P2","y":"2025","d":"2025.09","km":17642,"ext":"Alpine White","in":"BMW Individual leather 'Merino' | Copper Brown/Atlas Grey","drv":"4WD","acc":"무사고","loc":"인천","p":5750},{"b":"BMW","s":"5","m":"530e M Spt_P1","y":"2025","d":"2025.04","km":25453,"ext":"Alpine White","in":"BMW Individual leather 'Merino' Black/ Atlas Grey","drv":"후륜","acc":"무사고","loc":"송도","p":5900},{"b":"BMW","s":"5","m":"520i M Spt","y":"2027","d":"2026.11","km":15,"ext":"M Brooklyn Grey metallic","in":"VEGANZA PERF./GESTEPPT SCHWARZ","drv":"후륜","acc":"무사고","loc":"인천","p":5900},{"b":"BMW","s":"5","m":"520i M Spt","y":"2027","d":"2026.11","km":15,"ext":"M Brooklyn Grey metallic","in":"VEGANZA PERF./GESTEPPT SCHWARZ","drv":"후륜","acc":"무사고","loc":"송도","p":5900},{"b":"BMW","s":"5","m":"530e_P1","y":"2026","d":"2026.06","km":4395,"ext":"Sapphire Black","in":"BMW Individual leather 'Merino' | Copper Brown/Atlas Grey","drv":"후륜","acc":"무사고","loc":"송도","p":5900},{"b":"BMW","s":"5","m":"530i xDrive M Spt_P1","y":"2026","d":"2026.03","km":18000,"ext":"Carbon Black","in":"BMW Individual leather 'Merino' | Copper Brown/Atlas Grey","drv":"4WD","acc":"무사고","loc":"일산","p":6000},{"b":"BMW","s":"5","m":"i5 eDrive 40 M Spt_P1","y":"2025","d":"2025.06","km":14169,"ext":"Oxide Grey II metallic","in":"VEGANZA PERF./GESTEPPT SCHWARZ","drv":"후륜","acc":"무사고","loc":"일산","p":6000},{"b":"BMW","s":"5","m":"530i xDrive M Spt","y":"2026","d":"2026.03","km":5450,"ext":"Alpine White","in":"BMW Individual leather 'Merino' | Copper Brown/Atlas Grey","drv":"4WD","acc":"무사고","loc":"일산","p":6100},{"b":"BMW","s":"5","m":"530i xDrive M Spt","y":"2026","d":"2026.03","km":5750,"ext":"Alpine White","in":"BMW Individual leather 'Merino' Black/ Atlas Grey","drv":"4WD","acc":"무사고","loc":"김포","p":6100},{"b":"BMW","s":"5","m":"530e M Spt","y":"2025","d":"2025.03","km":17772,"ext":"Alpine White","in":"BMW Individual leather 'Merino' Black/ Atlas Grey","drv":"후륜","acc":"무사고","loc":"일산","p":6150},{"b":"BMW","s":"5","m":"530i xDrive M Spt","y":"2026","d":"2026.04","km":9512,"ext":"Alpine White","in":"BMW Individual leather 'Merino' Black/ Atlas Grey","drv":"4WD","acc":"무사고","loc":"김포","p":6250},{"b":"BMW","s":"6","m":"620d xDrive GT Lux LCI_P1","y":"2022","d":"2022.02","km":88583,"ext":"Sapphire Black","in":"Exclusive leather 'Nappa' | Mokka exclusive stitching / piping in contrast","drv":"4WD","acc":"무사고","loc":"일산","p":920},{"b":"BMW","s":"6","m":"630i xDrive GT Lux LCI_P0-1","y":"2023","d":"2023.02","km":51670,"ext":"Mineral White metalic","in":"Exclusive leather 'Nappa' | Mokka exclusive stitching / piping in contrast","drv":"4WD","acc":"무사고","loc":"송도","p":3600},{"b":"BMW","s":"6","m":"630i xDrive GT M Spt LCI_P2-2","y":"2022","d":"2022.10","km":93856,"ext":"Mineral White metalic","in":"Exclusive leather 'Nappa' | Mokka exclusive stitching / piping in contrast","drv":"4WD","acc":"무사고","loc":"일산","p":3600},{"b":"BMW","s":"6","m":"620d GT Lux LCI_P1","y":"2023","d":"2023.06","km":58442,"ext":"Sapphire Black","in":"Exclusive leather 'Nappa' | Mokka exclusive stitching / piping in contrast","drv":"후륜","acc":"무사고","loc":"일산","p":3900},{"b":"BMW","s":"6","m":"620d GT M Spt LCI_P2","y":"2023","d":"2023.07","km":59110,"ext":"Carbon Black","in":"Exclusive leather 'Nappa' | Mokka exclusive stitching / piping in contrast","drv":"후륜","acc":"무사고","loc":"김포","p":4400},{"b":"BMW","s":"7","m":"740d xDrive M Spt_P2-3","y":"2023","d":"2023.06","km":204376,"ext":"Sapphire Black","in":"BMW Individual leather 'Merino' Mocha","drv":"4WD","acc":"무사고","loc":"김포","p":4733},{"b":"BMW","s":"7","m":"740Li xDrive M Spt LCI_P1","y":"2022","d":"2022.04","km":70310,"ext":"Carbon Black","in":"EXCL.LED.NAP.ERW.STE./MOKKA (NMMY)","drv":"4WD","acc":"무사고","loc":"인천","p":5600},{"b":"BMW","s":"7","m":"740i sDrive M Spt","y":"2023","d":"2023.06","km":49204,"ext":"Oxide Grey II metallic","in":"BMW Individual leather 'Merino' Mocha","drv":"후륜","acc":"무사고","loc":"일산","p":7900},{"b":"BMW","s":"7","m":"740d xDrive M Spt_P2","y":"2024","d":"2024.09","km":46071,"ext":"Sapphire Black","in":"BMW Individual leather 'Merino' Black","drv":"4WD","acc":"무사고","loc":"일산","p":8400},{"b":"BMW","s":"7","m":"740d xDrive M Spt","y":"2025","d":"2024.12","km":49066,"ext":"M Brooklyn Grey metallic","in":"BMW Individual leather 'Merino' Amarone","drv":"4WD","acc":"무사고","loc":"일산","p":8600},{"b":"BMW","s":"7","m":"740d xDrive M Spt","y":"2025","d":"2024.11","km":44536,"ext":"Mineral White metalic","in":"BMW Individual leather 'Merino' Black","drv":"4WD","acc":"무사고","loc":"일산","p":8700},{"b":"BMW","s":"7","m":"740i sDrive DPE_P1-2","y":"2023","d":"2023.09","km":51787,"ext":"Sparkling Copper Grey metallic","in":"BMW Individual leather 'Merino' Mocha","drv":"후륜","acc":"무사고","loc":"김포","p":8772},{"b":"BMW","s":"7","m":"740i xDrive M Spt","y":"2024","d":"2023.12","km":37766,"ext":"M Brooklyn Grey metallic","in":"BMW Individual leather 'Merino' Amarone","drv":"4WD","acc":"무사고","loc":"송도","p":8800},{"b":"BMW","s":"7","m":"740d xDrive M Spt_P1","y":"2025","d":"2025.06","km":35118,"ext":"Sapphire Black","in":"BMW Individual leather 'Merino' Amarone","drv":"4WD","acc":"무사고","loc":"인천","p":8930},{"b":"BMW","s":"7","m":"740i xDrive M Spt Limited_P2","y":"2025","d":"2025.09","km":19480,"ext":"Oxide Grey II metallic","in":"BMW Individual leather 'Merino' Tartufo","drv":"4WD","acc":"무사고","loc":"일산","p":9700},{"b":"BMW","s":"7","m":"740d xDrive M Spt_P1","y":"2026","d":"2026.04","km":19299,"ext":"Sapphire Black","in":"BMW Individual leather 'Merino' Tartufo","drv":"4WD","acc":"무사고","loc":"일산","p":10200},{"b":"BMW","s":"7","m":"740i xDrive M Spt_P1","y":"2026","d":"2026.05","km":11227,"ext":"Oxide Grey II metallic","in":"BMW Individual leather 'Merino' Black","drv":"4WD","acc":"무사고","loc":"김포","p":10800},{"b":"BMW","s":"7","m":"740i xDrive M Spt_P1","y":"2026","d":"2026.06","km":4481,"ext":"Mineral White metalic","in":"BMW Individual leather 'Merino' Black","drv":"4WD","acc":"무사고","loc":"일산","p":10800},{"b":"BMW","s":"7","m":"740i xDrive M Spt_P1","y":"2026","d":"2026.06","km":10703,"ext":"Mineral White metalic","in":"BMW Individual leather 'Merino' Amarone","drv":"4WD","acc":"무사고","loc":"인천","p":10800},{"b":"BMW","s":"7","m":"740i xDrive M Spt","y":"2026","d":"2026.05","km":8533,"ext":"Mineral White metalic","in":"BMW Individual leather 'Merino' Black","drv":"4WD","acc":"무사고","loc":"송도","p":10900},{"b":"BMW","s":"7","m":"i7 xDrive 60 M Spt","y":"2024","d":"2023.11","km":39290,"ext":"Oxide Grey II metallic","in":"BMW Individual leather 'Merino' Tartufo","drv":"4WD","acc":"무사고","loc":"인천","p":11000},{"b":"BMW","s":"7","m":"750e xDrive M Spt_P1","y":"2026","d":"2026.05","km":11446,"ext":"M Brooklyn Grey metallic","in":"BMW Individual leather 'Merino' Tartufo","drv":"4WD","acc":"무사고","loc":"일산","p":14100},{"b":"BMW","s":"7","m":"750e xDrive M Spt_P1","y":"2026","d":"2026.05","km":8407,"ext":"M Brooklyn Grey metallic","in":"BMW Individual leather 'Merino' Tartufo","drv":"4WD","acc":"무사고","loc":"김포","p":14100},{"b":"BMW","s":"7","m":"i7 xDrive 60 M Spt_P2","y":"2025","d":"2026.02","km":4775,"ext":"Mineral White metalic","in":"BMW Individual leather 'Merino' Tartufo","drv":"4WD","acc":"무사고","loc":"송도","p":14500},{"b":"BMW","s":"8","m":"M850i xDrive Gran Coupe LCI","y":"2024","d":"2023.10","km":18815,"ext":"Mineral White metalic","in":"BMW Individual extended leather trim 'Merino' Tartufo/Black (BK)","drv":"4WD","acc":"무사고","loc":"송도","p":7000},{"b":"BMW","s":"8","m":"M850i xDrive Gran Coupe M Perf LCI_P1","y":"2025","d":"2025.08","km":19855,"ext":"Mineral White metalic","in":"BMW Individual extended leather trim 'Merino' Tartufo/Black (BK)","drv":"4WD","acc":"무사고","loc":"일산","p":7800},{"b":"BMW","s":"8","m":"M850i xDrive Gran Coupe M Perf LCI","y":"2025","d":"2025.05","km":9446,"ext":"Mineral White metalic","in":"BMW Individual extended leather trim 'Merino' Tartufo/Black (BK)","drv":"4WD","acc":"무사고","loc":"송도","p":8200},{"b":"BMW","s":"M","m":"M5 Touring_P1","y":"2026","d":"2026.03","km":5347,"ext":"Marina Bay Blue metallic","in":"Leather Merino extended Black","drv":"후륜","acc":"무사고","loc":"송도","p":12700},{"b":"BMW","s":"X1","m":"X1 xDrive 20i M Spt LCI_P1","y":"2022","d":"2022.02","km":81852,"ext":"Sapphire Black","in":"Leather 'Dakota' with perforations Mocha","drv":"4WD","acc":"무사고","loc":"일산","p":2200},{"b":"BMW","s":"X1","m":"X1 xDrive 20i M Spt_P0-1","y":"2024","d":"2023.11","km":38476,"ext":"Alpine White","in":"VEGANZA PERFORIERT OYSTER","drv":"4WD","acc":"무사고","loc":"인천","p":3800},{"b":"BMW","s":"X1","m":"X1 xDrive 20i M Spt","y":"2026","d":"2026.02","km":8981,"ext":"Sapphire Black","in":"Castanea Perforated Veganza","drv":"4WD","acc":"무사고","loc":"일산","p":4250},{"b":"BMW","s":"X1","m":"X1 xDrive 20i M Spt","y":"2026","d":"2026.03","km":10421,"ext":"Cape York Green metallic","in":"Veganza perforated | Atlas Grey/Smoke White","drv":"4WD","acc":"무사고","loc":"일산","p":4250},{"b":"BMW","s":"X1","m":"iX1 xDrive 30 M Spt_P0-1","y":"2024","d":"2023.11","km":39900,"ext":"Sapphire Black","in":"VEGANZA PERFORIERT MOKKA","drv":"4WD","acc":"무사고","loc":"송도","p":4300},{"b":"BMW","s":"X1","m":"X1 xDrive 20i M Spt","y":"2026","d":"2026.03","km":6131,"ext":"Space Silver metallic","in":"Castanea Perforated Veganza","drv":"4WD","acc":"무사고","loc":"김포","p":4350},{"b":"BMW","s":"X1","m":"X1 xDrive 20i M Spt","y":"2026","d":"2026.03","km":9528,"ext":"Space Silver metallic","in":"Castanea Perforated Veganza","drv":"4WD","acc":"무사고","loc":"김포","p":4350},{"b":"BMW","s":"X1","m":"X1 xDrive 20i M Spt_P1","y":"2026","d":"2026.06","km":4115,"ext":"Cape York Green metallic","in":"Veganza perforated | Atlas Grey/Smoke White","drv":"4WD","acc":"무사고","loc":"인천","p":4350},{"b":"BMW","s":"X1","m":"X1 M35i xDrive_P2","y":"2025","d":"2025.09","km":18419,"ext":"Space Silver metallic","in":"VEGANZA PERFORIERT OYSTER","drv":"4WD","acc":"무사고","loc":"송도","p":4400},{"b":"BMW","s":"X1","m":"X1 sDrive 18d M Spt","y":"2026","d":"2026.04","km":4003,"ext":"Alpine White","in":"Castanea Perforated Veganza","drv":"전륜","acc":"무사고","loc":"일산","p":5000},{"b":"BMW","s":"X2","m":"iX2 eDrive 20 M Spt","y":"2025","d":"2025.06","km":42743,"ext":"Sapphire Black","in":"Veganza perforated | Black","drv":"후륜","acc":"무사고","loc":"일산","p":4300},{"b":"BMW","s":"X2","m":"X2 xDrive 20i M Spt","y":"2026","d":"2026.04","km":4218,"ext":"Sapphire Black","in":"VEGANZA PERFORIERT RAUCHWEISS","drv":"4WD","acc":"무사고","loc":"일산","p":4700},{"b":"BMW","s":"X3","m":"X3 xDrive 30e M Spt","y":"2021","d":"2021.06","km":92649,"ext":"Sapphire Black","in":"Leather 'Vernasca' Mocha decor stitching","drv":"4WD","acc":"무사고","loc":"인천","p":2700},{"b":"BMW","s":"X3","m":"X3 xDrive 20d M Spt_BV","y":"2020","d":"2019.12","km":93737,"ext":"Alpine White","in":"Leather 'Vernasca' Mocha decor stitching","drv":"4WD","acc":"무사고","loc":"일산","p":2700},{"b":"BMW","s":"X3","m":"X3 xDrive 30e xLine LCI","y":"2022","d":"2021.12","km":77670,"ext":"Alpine White","in":"Leather 'Vernasca' Mocha decor stitching","drv":"4WD","acc":"사고","loc":"김포","p":3400},{"b":"BMW","s":"X3","m":"X3 xDrive 20i M Spt LCI_P1","y":"2023","d":"2023.06","km":85874,"ext":"Alpine White","in":"Leather 'Vernasca' Black decor stitching","drv":"4WD","acc":"무사고","loc":"일산","p":3700},{"b":"BMW","s":"X3","m":"X3 xDrive 20i M Spt Pro LCI","y":"2024","d":"2024.01","km":85682,"ext":"Alpine White","in":"Leather 'Vernasca' Mocha decor stitching","drv":"4WD","acc":"무사고","loc":"송도","p":3990},{"b":"BMW","s":"X3","m":"iX3 M Spt LCI","y":"2025","d":"2025.03","km":32719,"ext":"Mineral White metalic","in":"Leather 'Vernasca' Black/contrast stitching blue","drv":"후륜","acc":"무사고","loc":"김포","p":5100},{"b":"BMW","s":"X3","m":"X3 30 xDrive M Spt Pro","y":"2026","d":"2026.03","km":10879,"ext":"Alpine White","in":"VEGANZA PERF./GESTEPPT SCHWARZ","drv":"4WD","acc":"무사고","loc":"김포","p":6500},{"b":"BMW","s":"X3","m":"X3 30 xDrive M Spt Pro_P1","y":"2026","d":"2026.05","km":12717,"ext":"Arctic Race Blue metallic","in":"Veganza perforated and quilted | Espresso Brown","drv":"4WD","acc":"무사고","loc":"김포","p":6700},{"b":"BMW","s":"X3","m":"X3 30 xDrive M Spt Pro_P1","y":"2026","d":"2026.05","km":4164,"ext":"Sapphire Black","in":"Veganza perforated and quilted | Espresso Brown","drv":"4WD","acc":"무사고","loc":"김포","p":6900},{"b":"BMW","s":"X3","m":"iX3 50 xDrive M Spt","y":"2026","d":"2026.06","km":8026,"ext":"OCEAN WAVE BLAU METALLIC","in":"IDC BIC. CASTANEA","drv":"4WD","acc":"무사고","loc":"인천","p":8000},{"b":"BMW","s":"X4","m":"X4 xDrive 20i M Spt Pro SE LCI_P1","y":"2022","d":"2022.07","km":38011,"ext":"Sophisto Grey Brilliant effect","in":"Leather 'Vernasca' Mocha decor stitching","drv":"4WD","acc":"무사고","loc":"인천","p":4700},{"b":"BMW","s":"X4","m":"X4 xDrive 20i M Spt LCI","y":"2025","d":"2025.02","km":24895,"ext":"Sapphire Black","in":"Leather 'Vernasca' Mocha decor stitching","drv":"4WD","acc":"무사고","loc":"일산","p":4900},{"b":"BMW","s":"X5","m":"X5 xDrive 40i xLine_7 Seater_P1","y":"2022","d":"2022.03","km":72355,"ext":"Sapphire Black","in":"BMW Individual extended leather trim 'Merino' Tartufo","drv":"4WD","acc":"무사고","loc":"일산","p":5200},{"b":"BMW","s":"X5","m":"X5 xDrive 30d xLine_7 Seater_P1","y":"2023","d":"2023.06","km":42469,"ext":"Sapphire Black","in":"BMW Individual extended leather trim 'Merino' Coffee","drv":"4WD","acc":"무사고","loc":"일산","p":5490},{"b":"BMW","s":"X5","m":"X5 xDrive 45e M Spt_P1-2","y":"2022","d":"2022.06","km":61775,"ext":"Carbon Black","in":"BMW Individual extended leather trim 'Merino' Black","drv":"4WD","acc":"무사고","loc":"송도","p":5500},{"b":"BMW","s":"X5","m":"X5 xDrive 40i M Spt_7 Seater LCI","y":"2026","d":"2026.02","km":12376,"ext":"M Brooklyn Grey metallic","in":"BMW Individual extended leather trim 'Merino' Coffee","drv":"4WD","acc":"무사고","loc":"김포","p":8400},{"b":"BMW","s":"X5","m":"X5 xDrive 40i M Spt LCI","y":"2026","d":"2026.03","km":17400,"ext":"Carbon Black","in":"BMW Individual extended leather trim 'Merino' Coffee","drv":"4WD","acc":"무사고","loc":"김포","p":8700},{"b":"BMW","s":"X5","m":"X5 xDrive 40i M Spt LCI_P1","y":"2026","d":"2026.05","km":6544,"ext":"Mineral White metalic","in":"BMW Individual extended leather trim 'Merino' Coffee","drv":"4WD","acc":"무사고","loc":"김포","p":9000},{"b":"BMW","s":"X5","m":"X5 xDrive 40i M Spt LCI","y":"2026","d":"2026.02","km":4433,"ext":"Mineral White metalic","in":"BMW Individual extended leather trim 'Merino' Ivory White","drv":"4WD","acc":"무사고","loc":"김포","p":9200},{"b":"BMW","s":"X5","m":"X5 xDrive 40i M Spt LCI","y":"2026","d":"2026.03","km":7200,"ext":"Mineral White metalic","in":"BMW Individual extended leather trim 'Merino' Ivory White","drv":"4WD","acc":"무사고","loc":"김포","p":9200},{"b":"BMW","s":"X5","m":"X5 xDrive 40d M Spt Pro LCI_OS","y":"2026","d":"2026.02","km":15000,"ext":"Carbon Black","in":"BMW Individual extended leather trim 'Merino' Coffee","drv":"4WD","acc":"무사고","loc":"일산","p":9500},{"b":"BMW","s":"X5","m":"X5 xDrive 50e xLine LCI","y":"2026","d":"2026.04","km":4720,"ext":"Mineral White metalic","in":"BMW Individual extended leather trim 'Merino' Ivory White","drv":"4WD","acc":"무사고","loc":"송도","p":9600},{"b":"BMW","s":"X6","m":"X6 xDrive 40i M Spt_P2-2","y":"2021","d":"2021.12","km":130944,"ext":"Manhattan metallic","in":"Leather Vernasca Coffee","drv":"4WD","acc":"사고","loc":"인천","p":3230},{"b":"BMW","s":"X6","m":"X6 xDrive 30d M Spt_P2-4","y":"2021","d":"2021.11","km":91247,"ext":"Manhattan metallic","in":"Leather Vernasca Coffee","drv":"4WD","acc":"무사고","loc":"김포","p":4900},{"b":"BMW","s":"X6","m":"X6 xDrive 30d M Spt_P2-4","y":"2021","d":"2021.10","km":75484,"ext":"Manhattan metallic","in":"Leather Vernasca Coffee","drv":"4WD","acc":"무사고","loc":"송도","p":5300},{"b":"BMW","s":"X6","m":"X6 xDrive 30d M Spt_P2-1","y":"2022","d":"2022.10","km":38529,"ext":"Mineral White metalic","in":"Leather 'Vernasca' design-perforated Black","drv":"4WD","acc":"무사고","loc":"일산","p":6200},{"b":"BMW","s":"X6","m":"X6 xDrive 40i M Spt LCI_P1","y":"2024","d":"2023.11","km":34074,"ext":"Carbon Black","in":"BMW Individual extended leather trim 'Merino' Black","drv":"4WD","acc":"무사고","loc":"김포","p":6770},{"b":"BMW","s":"X6","m":"X6 M60i xDrive Pro LCI_P3","y":"2024","d":"2024.12","km":48576,"ext":"Mineral White metalic","in":"BMW Individual extended leather trim 'Merino' Tartufo","drv":"4WD","acc":"무사고","loc":"김포","p":7800},{"b":"BMW","s":"X6","m":"X6 xDrive 40i M Spt LCI_P1","y":"2026","d":"2026.05","km":18016,"ext":"Mineral White metalic","in":"BMW Individual extended leather trim 'Merino' Coffee","drv":"4WD","acc":"무사고","loc":"일산","p":8800},{"b":"BMW","s":"X6","m":"X6 xDrive 40i M Spt LCI_P1","y":"2026","d":"2026.04","km":15200,"ext":"M Brooklyn Grey metallic","in":"BMW Individual extended leather trim 'Merino' Coffee","drv":"4WD","acc":"무사고","loc":"김포","p":8900},{"b":"BMW","s":"X6","m":"X6 xDrive 40i M Spt LCI","y":"2026","d":"2026.01","km":7658,"ext":"Manhattan metallic","in":"BMW Individual extended leather trim 'Merino' Black","drv":"4WD","acc":"무사고","loc":"송도","p":9200},{"b":"BMW","s":"X6","m":"X6 xDrive 40i M Spt LCI_P1","y":"2026","d":"2026.04","km":6010,"ext":"Carbon Black","in":"BMW Individual extended leather trim 'Merino' Coffee","drv":"4WD","acc":"무사고","loc":"송도","p":9200},{"b":"BMW","s":"X6","m":"X6 xDrive 30d M Spt LCI_P1","y":"2026","d":"2026.06","km":12686,"ext":"Mineral White metalic","in":"BMW Individual extended leather trim 'Merino' Coffee","drv":"4WD","acc":"무사고","loc":"김포","p":9200},{"b":"BMW","s":"X6","m":"X6 xDrive 40i M Spt LCI_P1","y":"2026","d":"2026.06","km":4275,"ext":"Manhattan metallic","in":"BMW Individual extended leather trim 'Merino' Ivory White","drv":"4WD","acc":"무사고","loc":"김포","p":9300},{"b":"BMW","s":"X7","m":"X7 xDrive 40i DPE_6 Seater","y":"2022","d":"2022.01","km":116013,"ext":"Sapphire Black","in":"BMW Individual extended leather trim 'Merino' Tartufo","drv":"4WD","acc":"무사고","loc":"송도","p":4880},{"b":"BMW","s":"X7","m":"X7 xDrive 40d DPE_7 Seater LCI","y":"2023","d":"2022.12","km":40684,"ext":"Sapphire Black","in":"BMW Individual extended leather trim 'Merino' Ivory White","drv":"4WD","acc":"무사고","loc":"송도","p":6490},{"b":"BMW","s":"X7","m":"X7 xDrive 40i M Spt_6 Seater LCI_P0-1","y":"2023","d":"2023.01","km":47529,"ext":"Sapphire Black","in":"BMW Individual extended leather trim 'Merino' Ivory White","drv":"4WD","acc":"무사고","loc":"일산","p":7430},{"b":"BMW","s":"X7","m":"X7 xDrive 40i DPE_6 Seater LCI","y":"2025","d":"2025.02","km":23642,"ext":"Skyscraper Grey Metallic","in":"BMW Individual extended leather trim 'Merino' Black","drv":"4WD","acc":"무사고","loc":"일산","p":8800},{"b":"BMW","s":"X7","m":"X7 xDrive 40i M Spt_6 Seater LCI","y":"2025","d":"2025.02","km":15018,"ext":"Mineral White metalic","in":"BMW Individual extended leather trim 'Merino' Ivory White","drv":"4WD","acc":"무사고","loc":"일산","p":9500},{"b":"BMW","s":"X7","m":"X7 xDrive 40d DPE_7 Seater LCI_P2","y":"2025","d":"2025.10","km":36050,"ext":"Mineral White metalic","in":"BMW Individual extended leather trim 'Merino' Tartufo","drv":"4WD","acc":"무사고","loc":"김포","p":9600},{"b":"BMW","s":"X7","m":"X7 xDrive 40i DPE_6 Seater LCI_P1","y":"2026","d":"2026.03","km":8002,"ext":"Sapphire Black","in":"BMW Individual extended leather trim 'Merino' Black","drv":"4WD","acc":"무사고","loc":"김포","p":9900},{"b":"BMW","s":"X7","m":"X7 xDrive 40i M Spt_6 Seater LCI_P1","y":"2026","d":"2026.03","km":14138,"ext":"Mineral White metalic","in":"BMW Individual extended leather trim 'Merino' Tartufo","drv":"4WD","acc":"무사고","loc":"김포","p":9900},{"b":"BMW","s":"X7","m":"X7 xDrive 40i DPE_6 Seater LCI_P1","y":"2026","d":"2026.03","km":6819,"ext":"Mineral White metalic","in":"BMW Individual extended leather trim 'Merino' Ivory White","drv":"4WD","acc":"무사고","loc":"송도","p":9900},{"b":"BMW","s":"X7","m":"X7 xDrive 40i M Spt_6 Seater LCI_P1","y":"2026","d":"2026.03","km":15809,"ext":"Sapphire Black","in":"BMW Individual extended leather trim 'Merino' Tartufo","drv":"4WD","acc":"무사고","loc":"송도","p":10200},{"b":"BMW","s":"X7","m":"X7 M60i xDrive M Spt Pro LCI_P1","y":"2025","d":"2025.06","km":33092,"ext":"Mineral White metalic","in":"BMW Individual extended leather trim 'Merino' Tartufo","drv":"4WD","acc":"무사고","loc":"김포","p":10500},{"b":"BMW","s":"X7","m":"X7 xDrive 40i M Spt_6 Seater LCI","y":"2026","d":"2026.04","km":12436,"ext":"Sapphire Black","in":"BMW Individual extended leather trim 'Merino' Black","drv":"4WD","acc":"무사고","loc":"송도","p":10500},{"b":"BMW","s":"X7","m":"X7 xDrive 40i M Spt_6 Seater LCI_P1","y":"2026","d":"2026.08","km":11184,"ext":"Mineral White metalic","in":"BMW Individual extended leather trim 'Merino' Black","drv":"4WD","acc":"무사고","loc":"일산","p":10700},{"b":"BMW","s":"X7","m":"X7 xDrive 40i M Spt_7 Seater LCI_P1","y":"2026","d":"2026.03","km":8350,"ext":"Mineral White metalic","in":"BMW Individual extended leather trim 'Merino' Tartufo","drv":"4WD","acc":"무사고","loc":"일산","p":10800},{"b":"BMW","s":"X7","m":"X7 xDrive 40i M Spt_6 Seater LCI_P1","y":"2026","d":"2026.07","km":6825,"ext":"Mineral White metalic","in":"BMW Individual extended leather trim 'Merino' Black","drv":"4WD","acc":"무사고","loc":"송도","p":10900},{"b":"BMW","s":"XM","m":"XM Label","y":"2026","d":"2025.11","km":6817,"ext":"Mineral White metalic","in":"BMW Individual leather 'Merino' Black","drv":"4WD","acc":"무사고","loc":"일산","p":14000},{"b":"BMW","s":"XM","m":"XM Label","y":"2026","d":"2026.06","km":5303,"ext":"Cape York Green metallic","in":"BMW Individual leather 'Merino' Black","drv":"4WD","acc":"무사고","loc":"김포","p":15500},{"b":"BMW","s":"XM","m":"XM Label","y":"2026","d":"2026.03","km":4284,"ext":"Mineral White metalic","in":"BMW Individual leather 'Merino' Black","drv":"4WD","acc":"무사고","loc":"김포","p":15500},{"b":"BMW","s":"XM","m":"XM Label","y":"2026","d":"2026.02","km":5200,"ext":"Sapphire Black","in":"BMW Individual leather 'Merino' Sakhir Orange","drv":"4WD","acc":"무사고","loc":"송도","p":15700},{"b":"BMW","s":"XM","m":"XM Label_P1","y":"2026","d":"2026.07","km":4110,"ext":"Sapphire Black","in":"BMW Individual leather 'Merino' with exclusive contents Black","drv":"4WD","acc":"무사고","loc":"일산","p":15700},{"b":"BMW","s":"iNEXT","m":"iX xDrive 50 Spt Plus_P0-1","y":"2023","d":"2023.12","km":60637,"ext":"Sapphire Black","in":"Interior design Suite Amido","drv":"4WD","acc":"무사고","loc":"송도","p":7500},{"b":"BMW","s":"iNEXT","m":"iX xDrive 50 Spt Plus_P2","y":"2024","d":"2024.08","km":24959,"ext":"Sapphire Black","in":"Interior design Suite Castanea","drv":"4WD","acc":"무사고","loc":"송도","p":9200},{"b":"BMW","s":"iNEXT","m":"iX xDrive 45 M Spt LCI_P2","y":"2026","d":"2026.03","km":24177,"ext":"Dune Grey metallic","in":"M Sport interior design Black/Atlas Grey","drv":"4WD","acc":"무사고","loc":"김포","p":9200},{"b":"BMW","s":"iNEXT","m":"iX xDrive 60 M Spt Pro LCI","y":"2026","d":"2025.08","km":13700,"ext":"Dune Grey metallic","in":"Interior design Suite Castanea","drv":"4WD","acc":"무사고","loc":"송도","p":11200},{"b":"BMW","s":"iNEXT","m":"iX M70 xDrive LCI_P1","y":"2026","d":"2026.03","km":8876,"ext":"Aventurine Red III metallic","in":"Interior design Suite Castanea","drv":"4WD","acc":"무사고","loc":"인천","p":12300},{"b":"BMW","s":"iNEXT","m":"iX M70 xDrive LCI_P1","y":"2026","d":"2026.04","km":6075,"ext":"Mineral White metalic","in":"Interior design Suite Amido","drv":"4WD","acc":"무사고","loc":"일산","p":12500},{"b":"BMW","s":"iNEXT","m":"iX M70 xDrive LCI_P2","y":"2026","d":"2026.07","km":4286,"ext":"Mineral White metalic","in":"Interior design Suite Castanea","drv":"4WD","acc":"무사고","loc":"일산","p":12500},{"b":"MINI","s":"3-door","m":"MINI Cooper S Classic T1","y":"2024","d":"2023.10","km":28540,"ext":"Island Blue","in":"Leather Chester Satellite Grey","drv":"전륜","acc":"무사고","loc":"송도","p":2300},{"b":"MINI","s":"3-door","m":"The New MINI Cooper C 3-Door_Classic","y":"2025","d":"2026.02","km":7621,"ext":"Icy Sunshine Blue","in":"Vescin/cloth combination | Black/Blue","drv":"전륜","acc":"무사고","loc":"송도","p":2300},{"b":"MINI","s":"3-door","m":"The New MINI Cooper C 3-Door_Classic","y":"2025","d":"2026.02","km":7199,"ext":"Icy Sunshine Blue","in":"Vescin/cloth combination | Black/Blue","drv":"전륜","acc":"무사고","loc":"송도","p":2300},{"b":"MINI","s":"3-door","m":"The New MINI Cooper C 3-Door_Classic","y":"2025","d":"2025.12","km":4042,"ext":"Icy Sunshine Blue","in":"Vescin/cloth combination | Black/Blue","drv":"전륜","acc":"무사고","loc":"김포","p":2350},{"b":"MINI","s":"3-door","m":"The New MINI Cooper C 3-Door_Classic","y":"2025","d":"2026.02","km":8859,"ext":"Icy Sunshine Blue","in":"Vescin/cloth combination | Black/Blue","drv":"전륜","acc":"무사고","loc":"김포","p":2400},{"b":"MINI","s":"3-door","m":"The MINI Cooper C_Classic","y":"2026","d":"2026.04","km":5495,"ext":"Ocean Wave Green","in":"Vescin/cloth combination | Grey/Blue","drv":"전륜","acc":"무사고","loc":"인천","p":2800},{"b":"MINI","s":"3-door","m":"The MINI Cooper C_Classic","y":"2026","d":"2026.10","km":10,"ext":"Ocean Wave Green","in":"Vescin/cloth combination | Grey/Blue","drv":"전륜","acc":"무사고","loc":"일산","p":3100},{"b":"MINI","s":"3-door","m":"The MINI Cooper C_Classic","y":"2026","d":"2026.10","km":15,"ext":"Ocean Wave Green","in":"Vescin/cloth combination | Grey/Blue","drv":"전륜","acc":"무사고","loc":"인천","p":3400},{"b":"MINI","s":"3-door","m":"The MINI Cooper C_Classic","y":"2026","d":"2026.10","km":14,"ext":"Icy Sunshine Blue","in":"Vescin/cloth combination | Grey/Blue","drv":"전륜","acc":"무사고","loc":"송도","p":3400},{"b":"MINI","s":"3-door","m":"The MINI Cooper S_Favoured","y":"2026","d":"2026.04","km":5269,"ext":"NANUQ WHITE","in":"Vescin Nightshade Blue","drv":"전륜","acc":"무사고","loc":"송도","p":3450},{"b":"MINI","s":"3-door","m":"MINI John Cooper Works 20yr Edition_Authentix","y":"2025","d":"2026.01","km":5199,"ext":"Indigo Sunset Blue","in":"Vescin/cord combination JCW Black","drv":"전륜","acc":"무사고","loc":"일산","p":3800},{"b":"MINI","s":"3-door","m":"The MINI John Cooper Works","y":"2026","d":"2026.01","km":5123,"ext":"NANUQ WHITE","in":"Vescin/cord combination JCW Black","drv":"전륜","acc":"무사고","loc":"김포","p":4100},{"b":"MINI","s":"3-door","m":"The MINI John Cooper Works","y":"2026","d":"2026.01","km":5541,"ext":"Chili Red II","in":"Vescin/cord combination JCW Black","drv":"전륜","acc":"무사고","loc":"인천","p":4100},{"b":"MINI","s":"3-door","m":"The MINI John Cooper Works","y":"2026","d":"2026.01","km":4403,"ext":"Midnight Black II","in":"Vescin/cord combination JCW Black","drv":"전륜","acc":"무사고","loc":"김포","p":4100},{"b":"MINI","s":"5-door","m":"MINI Cooper 5 Door Classic","y":"2024","d":"2024.06","km":24991,"ext":"NANUQ WHITE","in":"Leatherette Carbon Black","drv":"전륜","acc":"무사고","loc":"일산","p":2300},{"b":"MINI","s":"5-door","m":"The MINI Cooper 5-Door C_Classic","y":"2026","d":"2026.10","km":45,"ext":"Midnight Black II","in":"Vescin/cloth combination | Grey/Blue","drv":"전륜","acc":"무사고","loc":"인천","p":3600},{"b":"MINI","s":"Aceman","m":"The New All-Electric MINI Aceman E_Classic","y":"2025","d":"2025.12","km":13849,"ext":"MELTING SILVER III","in":"Vescin/cloth combination | Black/Blue","drv":"전륜","acc":"무사고","loc":"송도","p":3300},{"b":"MINI","s":"Aceman","m":"All-Electric MINI John Cooper Works Aceman","y":"2025","d":"2025.04","km":4766,"ext":"Legend Grey","in":"Vescin/cord combination JCW Black","drv":"4WD","acc":"무사고","loc":"인천","p":3900},{"b":"MINI","s":"Aceman","m":"All-Electric MINI John Cooper Works Aceman","y":"2025","d":"2025.11","km":16047,"ext":"NANUQ WHITE","in":"Vescin/cord combination JCW Black","drv":"전륜","acc":"무사고","loc":"일산","p":3900},{"b":"MINI","s":"Aceman","m":"The All-Electric MINI Aceman SE_Favoured","y":"2026","d":"2026.05","km":4968,"ext":"Ocean Wave Green","in":"Vescin Dark Petrol","drv":"전륜","acc":"무사고","loc":"김포","p":4100},{"b":"MINI","s":"Clubman","m":"MINI John Cooper Works Clubman ALL4","y":"2024","d":"2023.11","km":48100,"ext":"Chili Red","in":"MINI Yours Leather Lounge Carbon Black","drv":"4WD","acc":"무사고","loc":"송도","p":2950},{"b":"MINI","s":"Convertible","m":"MINI John Cooper Works Convertible","y":"2024","d":"2023.11","km":38011,"ext":"Rebel Green","in":"Dinamica/leather combination Carbon Black","drv":"전륜","acc":"무사고","loc":"송도","p":2900},{"b":"MINI","s":"Convertible","m":"The New MINI Cooper Convertible C_Classic","y":"2025","d":"2025.05","km":14160,"ext":"British Racing Green IV","in":"Vescin/cloth combination | Black/Blue","drv":"전륜","acc":"무사고","loc":"송도","p":3100},{"b":"MINI","s":"Convertible","m":"The New MINI Cooper Convertible C_Classic","y":"2025","d":"2026.01","km":4058,"ext":"Chili Red II","in":"Vescin/cloth combination | Black/Blue","drv":"전륜","acc":"무사고","loc":"송도","p":3300},{"b":"MINI","s":"Convertible","m":"The MINI Cooper Convertible C_Classic","y":"2026","d":"2026.01","km":4095,"ext":"Ocean Wave Green","in":"Vescin/cloth combination | Grey/Blue","drv":"전륜","acc":"무사고","loc":"송도","p":3350},{"b":"MINI","s":"Countryman","m":"MINI Cooper Countryman Classic Plus","y":"2022","d":"2021.11","km":25614,"ext":"Rooftop Grey","in":"Leatherette Carbon Black","drv":"전륜","acc":"무사고","loc":"김포","p":2100},{"b":"MINI","s":"Countryman","m":"MINI Cooper Countryman Classic Plus","y":"2022","d":"2021.11","km":26597,"ext":"Sage Green","in":"Leatherette Carbon Black","drv":"전륜","acc":"무사고","loc":"송도","p":2200},{"b":"MINI","s":"Countryman","m":"MINI John Cooper Works Countryman ALL4","y":"2024","d":"2023.11","km":43971,"ext":"NANUQ WHITE","in":"MINI Yours Leather Lounge Carbon Black","drv":"4WD","acc":"무사고","loc":"송도","p":3100},{"b":"MINI","s":"Countryman","m":"MINI John Cooper Works Countryman ALL4","y":"2024","d":"2023.12","km":23774,"ext":"Midnight Black II","in":"MINI Yours Leather Lounge Carbon Black","drv":"4WD","acc":"무사고","loc":"송도","p":3300},{"b":"MINI","s":"Countryman","m":"MINI Countryman S ALL4_Favoured","y":"2025","d":"2025.11","km":11977,"ext":"Midnight Black II","in":"Vescin Vintage Brown","drv":"4WD","acc":"무사고","loc":"송도","p":3700},{"b":"MINI","s":"Countryman","m":"The MINI Countryman S ALL4_Mono Package","y":"2026","d":"2026.04","km":4072,"ext":"MELTING SILVER III","in":"Vescin/cloth combination | Grey/Blue","drv":"4WD","acc":"무사고","loc":"송도","p":3800},{"b":"MINI","s":"Countryman","m":"MINI John Cooper Works Countryman ALL4","y":"2025","d":"2026.01","km":11870,"ext":"Legend Grey","in":"Vescin/cord combination JCW Black","drv":"4WD","acc":"무사고","loc":"김포","p":3990},{"b":"MINI","s":"Countryman","m":"The MINI Countryman S ALL4_Favoured","y":"2026","d":"2026.04","km":4102,"ext":"NANUQ WHITE","in":"Vescin Dark Petrol","drv":"4WD","acc":"무사고","loc":"일산","p":4300},{"b":"MINI","s":"Countryman","m":"The MINI JCW Countryman ALL4","y":"2026","d":"2026.04","km":7053,"ext":"Indigo Sunset Blue","in":"Vescin/cord combination JCW Black","drv":"4WD","acc":"무사고","loc":"일산","p":4300},{"b":"MINI","s":"Countryman","m":"The MINI Countryman S ALL4_Favoured","y":"2026","d":"2026.04","km":4358,"ext":"Midnight Black II","in":"Vescin Vintage Brown","drv":"4WD","acc":"무사고","loc":"김포","p":4300},{"b":"MINI","s":"Countryman","m":"The MINI JCW Countryman ALL4","y":"2026","d":"2026.04","km":6299,"ext":"NANUQ WHITE","in":"Vescin/cord combination JCW Black","drv":"4WD","acc":"무사고","loc":"인천","p":4400},{"b":"MINI","s":"Countryman","m":"The MINI JCW Countryman ALL4","y":"2026","d":"2026.04","km":5709,"ext":"Legend Grey","in":"Vescin/cord combination JCW Black","drv":"4WD","acc":"무사고","loc":"일산","p":4400},{"b":"MINI","s":"Countryman","m":"The MINI JCW Countryman ALL4","y":"2026","d":"2026.04","km":7032,"ext":"Legend Grey","in":"Vescin/cord combination JCW Black","drv":"4WD","acc":"무사고","loc":"김포","p":4500}];
+
+    const CENTERS = [
+      { region: "인천·경기", dealer: "바바리안모터스", name: "송도 서비스 센터", addr: "인천광역시 연수구 첨단대로 124번길 74", hours: "평일 08:30–17:30 · 토 09:00–16:00", tel: "032-710-7401" },
+      { region: "인천·경기", dealer: "바바리안모터스", name: "BMW 드라이빙 센터 패스트레인", addr: "인천광역시 영종구 공항동로 136", hours: "평일 08:30–17:30 · 토 08:30–17:30", tel: "032-422-7301" },
+      { region: "인천·경기", dealer: "바바리안모터스", name: "고양 IKEA 패스트레인", addr: "경기도 고양시 덕양구 권율대로 420", hours: "평일 10:00–19:00 · 토 10:00–14:00", tel: "031-994-7302" },
+      { region: "인천·경기", dealer: "바바리안모터스", name: "인천 계양 서비스 센터", addr: "인천 계양구 서운산단로 2길 6", hours: "평일 08:30–17:30 · 토 09:00–16:00", tel: "032-721-7301" },
+      { region: "인천·경기", dealer: "바바리안모터스", name: "인천 서비스 센터", addr: "인천광역시 제물포구 서해대로 396", hours: "평일 08:30–17:30 · 토 09:00–13:00", tel: "032-881-7401" },
+      { region: "인천·경기", dealer: "바바리안모터스", name: "일산 서비스 센터", addr: "경기도 고양시 일산동구 무궁화로 383", hours: "평일 08:30–17:30 · 토 09:00–16:00", tel: "031-966-7501" },
+      { region: "인천·경기", dealer: "바바리안모터스", name: "자유로 서비스 센터", addr: "경기 고양시 일산서구 법곳길115번길 56-18", hours: "평일 08:30–17:30 · 토 09:00–13:00", tel: "031-994-7401" },
+      { region: "인천·경기", dealer: "", name: "동탄 서비스 센터", addr: "경기 오산시 잔다리안길 28", hours: "평일 08:30–17:30 · 토 08:30–12:30", tel: "031-8068-7501" },
+      { region: "인천·경기", dealer: "", name: "수원 서비스 센터", addr: "경기도 용인시 기흥구 중부대로 266", hours: "평일 08:00–18:00 · 토 09:00–16:00", tel: "031-206-7501" },
+      { region: "인천·경기", dealer: "", name: "수원 오토월드 서비스 센터", addr: "경기 수원시 권선구 권선로 308-5 지하 1층", hours: "평일 08:30–18:00 · 토 09:00–16:00", tel: "031-5173-7100" },
+      { region: "인천·경기", dealer: "", name: "분당 서비스 센터", addr: "경기도 성남시 분당구 새마을로51번길 20", hours: "평일 09:00–18:00 · 토 09:00–13:00", tel: "031-711-7401" },
+      { region: "인천·경기", dealer: "", name: "분당(궁내) 서비스 센터", addr: "경기도 성남시 분당구 대왕판교로 331", hours: "평일 08:00–18:00 · 토 09:00–16:00", tel: "031-8016-7301" },
+      { region: "인천·경기", dealer: "", name: "안양 서비스 센터", addr: "경기도 안양시 동안구 시민대로 116", hours: "평일 08:00–17:00 · 토 08:30–12:30", tel: "031-8068-7601" },
+      { region: "인천·경기", dealer: "", name: "안산 서비스 센터", addr: "경기도 안산시 상록구 선진6길 24", hours: "평일 08:00–17:00 · 토 08:00–12:00", tel: "031-8068-8401" },
+      { region: "인천·경기", dealer: "", name: "평택 서비스 센터", addr: "경기도 안성시 원곡면 청원로 1797", hours: "평일 08:30–17:30 · 토 08:30–15:00", tel: "031-656-7501" },
+      { region: "서울", dealer: "", name: "강서 서비스 센터", addr: "서울특별시 강서구 공항대로 59", hours: "평일 08:30–17:30 · 토 09:00–13:00", tel: "02-2661-7401" },
+      { region: "서울", dealer: "", name: "구로 서비스 센터", addr: "서울특별시 구로구 안양천로 537길 16", hours: "평일 08:30–17:30 · 토 09:00–16:00", tel: "02-2039-7301" },
+      { region: "서울", dealer: "", name: "영등포 패스트레인", addr: "서울시 영등포구 영중로 125", hours: "평일 09:30–18:30 · 토 09:00–13:00", tel: "02-6956-7401" },
+      { region: "서울", dealer: "코오롱 모터스", name: "교대 서비스 센터", addr: "서울특별시 서초구 서초동 1596-5", hours: "평일 09:00–18:00 · 토 09:00–13:00", tel: "02-586-3331" },
+      { region: "서울", dealer: "코오롱 모터스", name: "대치 서비스 센터", addr: "서울특별시 강남구 영동대로 340", hours: "평일 09:00–18:00 · 토 09:00–13:00", tel: "02-569-7401" },
+      { region: "서울", dealer: "", name: "송파 서비스 센터", addr: "서울특별시 송파구 도곡로 444", hours: "평일 08:30–18:00 · 토 09:00–16:00", tel: "02-415-7601" },
+      { region: "충청·강원", dealer: "삼천리 모터스", name: "천안 서비스 센터", addr: "충청남도 천안시 서북구 천안대로 1265", hours: "평일 08:30–17:30 · 토 08:30–14:30", tel: "041-572-7401" },
+      { region: "충청·강원", dealer: "삼천리 모터스", name: "청주 서비스 센터", addr: "충청북도 청주시 흥덕구 가로수로 754번길 15", hours: "평일 08:30–17:30 · 토 08:30–12:30", tel: "043-236-7501" },
+      { region: "충청·강원", dealer: "코오롱 모터스", name: "관평 서비스 센터", addr: "대전광역시 유성구 테크노중앙로 77-69", hours: "평일 09:00–18:00 · 토 09:00–13:00", tel: "042-721-7301" },
+      { region: "충청·강원", dealer: "", name: "원주 서비스 센터", addr: "강원도 원주시 북원로 2539", hours: "평일 08:30–18:00 · 토 09:00–16:00", tel: "033-734-7301" },
+      { region: "영남", dealer: "동성 모터스", name: "부산 해운대 서비스 센터", addr: "부산광역시 해운대구 해운대해변로 299", hours: "평일 10:00–19:00 · 토 10:00–15:00", tel: "051-731-7303" },
+      { region: "영남", dealer: "코오롱 모터스", name: "대구 서비스 센터", addr: "대구광역시 동구 안심로55길 39", hours: "평일 09:00–18:00 · 토 09:00–13:00", tel: "053-559-7301" },
+      { region: "영남", dealer: "동성 모터스", name: "울산 서비스 센터", addr: "울산광역시 남구 돋질로 147", hours: "평일 10:00–19:00 · 토 10:00–15:00", tel: "052-268-7306" },
+      { region: "호남·제주", dealer: "코오롱 모터스", name: "광주 서비스 센터", addr: "광주광역시 남구 송암로24번길 55", hours: "평일 09:00–18:00 · 토 09:00–13:00", tel: "062-675-7301" },
+      { region: "호남·제주", dealer: "내쇼날 모터스", name: "전주 서비스 센터", addr: "전북 전주시 덕진구 신복로 180", hours: "평일 08:30–17:30 · 토 08:30–15:00", tel: "063-211-0505" },
+      { region: "호남·제주", dealer: "도이치 모터스", name: "제주 서비스 센터", addr: "제주특별자치도 제주시 동화로 66-2", hours: "평일 08:30–18:00 · 토 09:00–16:00", tel: "064-757-7601" }
+    ];
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 1800);
+    }
+
+    // Accordions
+    document.querySelectorAll(".acc-head").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const expanded = btn.getAttribute("aria-expanded") === "true";
+        const panel = document.getElementById(btn.dataset.acc);
+        btn.setAttribute("aria-expanded", String(!expanded));
+        btn.querySelector(".acc-toggle").textContent = expanded ? "펼쳐보기" : "접기";
+        panel.hidden = expanded;
+      });
+    });
+
+    // Anchor auto-open
+    document.querySelectorAll('a[href="#service-centers"], a[href="#stock"]').forEach((a) => {
+      a.addEventListener("click", () => {
+        const id = a.getAttribute("href").slice(1);
+        const sec = document.getElementById(id);
+        if (!sec) return;
+        const head = sec.querySelector(".acc-head");
+        const panel = sec.querySelector(".acc-panel");
+        if (head && panel && panel.hidden) {
+          head.setAttribute("aria-expanded", "true");
+          head.querySelector(".acc-toggle").textContent = "접기";
+          panel.hidden = false;
+        }
+      });
+    });
+
+    // Render Stock
+    let stockBrand = "all";
+    let stockVisible = 30;
+
+    function fmtPriceMan(man) {
+      if (!man || man <= 0) return "문의";
+      const eok = Math.floor(man / 10000);
+      const rest = man % 10000;
+      if (eok > 0) {
+        return rest > 0 ? `${eok}억 ${rest.toLocaleString("ko-KR")}만 원` : `${eok}억 원`;
+      }
+      return `${man.toLocaleString("ko-KR")}만 원`;
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function getFilteredStock() {
+      const q = document.getElementById("stockSearch").value.trim().toLowerCase();
+      const br = document.getElementById("stockBranch").value;
+      const sort = document.getElementById("stockSort").value;
+      const rows = STOCK.filter((s) => {
+        if (stockBrand !== "all" && s.b !== stockBrand) return false;
+        if (br !== "all" && s.loc !== br) return false;
+        if (!q) return true;
+        return `${s.b} ${s.s} ${s.m} ${s.y} ${s.d} ${s.ext} ${s.in} ${s.drv} ${s.acc} ${s.loc}`.toLowerCase().includes(q);
+      });
+      rows.sort((a, b) => {
+        if (sort === "priceAsc") return a.p - b.p;
+        if (sort === "priceDesc") return b.p - a.p;
+        if (sort === "kmAsc") return a.km - b.km;
+        if (sort === "yearDesc") return (b.d || b.y).localeCompare(a.d || a.y) || a.p - b.p;
+        return 0;
+      });
+      return rows;
+    }
+
+    function renderStock() {
+      const rows = getFilteredStock();
+      document.getElementById("stockCountLine").textContent = `조건 일치 ${rows.length}대`;
+      const el = document.getElementById("stockList");
+      const moreBtn = document.getElementById("stockMoreBtn");
+      if (!rows.length) {
+        el.innerHTML = `<div class="empty">조건에 맞는 재고가 없어요.</div>`;
+        moreBtn.hidden = true;
+        return;
+      }
+      const slice = rows.slice(0, stockVisible);
+      el.innerHTML = slice.map((s) => {
+        const reg = s.d ? `${s.y}년식 (최초 ${s.d})` : `${s.y}년식`;
+        const drvTxt = s.drv ? ` · ${esc(s.drv)}` : "";
+        const accBadge = s.acc === "무사고"
+          ? `<span class="badge-status">무사고</span>`
+          : `<span class="badge-acc">${esc(s.acc)}</span>`;
+        const colorLines = [];
+        if (s.ext) colorLines.push(`외장: ${esc(s.ext)}`);
+        if (s.in) colorLines.push(`내장: ${esc(s.in)}`);
+        return `
+        <article class="stock-item">
+          <div class="stock-top">
+            <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+              <span class="plate">${esc(s.b)} ${esc(s.s)}</span>
+              <span class="badge-loc">${esc(s.loc)}</span>
+            </div>
+            ${accBadge}
+          </div>
+          <div class="stock-model">${esc(s.m)}</div>
+          <div class="spec-meta">${esc(reg)} · ${s.km.toLocaleString("ko-KR")}km${drvTxt}</div>
+          ${colorLines.length ? `<div class="spec-colors">${colorLines.join("<br/>")}</div>` : ""}
+          <div class="stock-price-row">
+            <span class="price-type">판매가격</span>
+            <span class="price-val">${fmtPriceMan(s.p)}</span>
+          </div>
+        </article>`;
+      }).join("");
+      if (rows.length > stockVisible) {
+        moreBtn.hidden = false;
+        moreBtn.textContent = `재고 더 보기 (${slice.length} / ${rows.length}대)`;
+      } else {
+        moreBtn.hidden = true;
+      }
+    }
+
+    document.querySelectorAll("#stockTabs .chip").forEach((c) => {
+      c.addEventListener("click", () => {
+        document.querySelectorAll("#stockTabs .chip").forEach((x) => x.classList.remove("active"));
+        c.classList.add("active");
+        stockBrand = c.dataset.brand;
+        stockVisible = 30;
+        renderStock();
+      });
+    });
+    document.getElementById("stockBranch").addEventListener("change", () => { stockVisible = 30; renderStock(); });
+    document.getElementById("stockSort").addEventListener("change", () => { stockVisible = 30; renderStock(); });
+    document.getElementById("stockSearch").addEventListener("input", () => { stockVisible = 30; renderStock(); });
+    document.getElementById("stockMoreBtn").addEventListener("click", () => { stockVisible += 30; renderStock(); });
+
+    // Render Service Centers
+    let scRegion = "bavarian";
+    function renderCenters() {
+      const q = document.getElementById("scSearch").value.trim().toLowerCase();
+      const rows = CENTERS.filter((c) => {
+        if (scRegion === "bavarian" && c.dealer !== "바바리안모터스") return false;
+        if (scRegion !== "all" && scRegion !== "bavarian" && c.region !== scRegion) return false;
+        if (!q) return true;
+        return `${c.name} ${c.addr} ${c.dealer} ${c.region}`.toLowerCase().includes(q);
+      });
+      const el = document.getElementById("scList");
+      if (!rows.length) {
+        el.innerHTML = `<div class="empty">일치하는 센터가 없어요.</div>`;
+        return;
+      }
+      el.innerHTML = rows.map((c) => {
+        const naver = `https://map.naver.com/p/search/${encodeURIComponent(c.name + " " + c.addr)}`;
+        const kakao = `https://map.kakao.com/?q=${encodeURIComponent(c.name + " " + c.addr)}`;
+        const cleanTel = c.tel.replace(/[^0-9]/g, "");
+        return `
+          <div class="sc-item">
+            <div class="sc-top">
+              <span class="sc-name">${c.name}</span>
+              ${c.dealer ? `<span class="sc-badge">${c.dealer === "바바리안모터스" ? "바바리안" : c.dealer}</span>` : ""}
+            </div>
+            <div class="sc-addr">${c.addr}</div>
+            <div class="sc-hours">${c.hours}</div>
+            <div class="sc-actions">
+              <a class="sc-btn" href="tel:${cleanTel}">${c.tel}</a>
+              <a class="sc-btn" href="${naver}" target="_blank" rel="noopener">네이버지도</a>
+              <a class="sc-btn" href="${kakao}" target="_blank" rel="noopener">카카오맵</a>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+    document.querySelectorAll("#scTabs .chip").forEach((c) => {
+      c.addEventListener("click", () => {
+        document.querySelectorAll("#scTabs .chip").forEach((x) => x.classList.remove("active"));
+        c.classList.add("active");
+        scRegion = c.dataset.region;
+        renderCenters();
+      });
+    });
+    document.getElementById("scSearch").addEventListener("input", renderCenters);
+
+    
+    document.getElementById("btnCopyPhone").addEventListener("click", () => {
+      const txt = "010-4582-4535";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast("전화번호를 복사했어요")).catch(() => showToast(txt));
+      } else {
+        showToast(txt);
+      }
+    });
+
+    // vCard Download
+    document.getElementById("btnSaveVcard").addEventListener("click", () => {
+      const vcard = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "FN:강문혁 (바바리안모터스)",
+        "N:강;문혁;;;",
+        "ORG:바바리안모터스;송도3팀",
+        "TITLE:대리",
+        "TEL;TYPE=CELL:010-4582-4535",
+        "END:VCARD"
+      ].join("\r\n");
+      const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "강문혁_바바리안모터스.vcf";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      showToast("연락처 파일을 열었어요");
+    });
+
+    renderStock();
+    renderCenters();
+  </script>
+</body>
+</html>
